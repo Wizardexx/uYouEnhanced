@@ -2,7 +2,8 @@
 // No settings toggle on purpose: the only way to get Shorts back is to remove this dylib.
 //
 // What it does:
-//   1. Removes the Shorts tab from the bottom bar (pivot id "FEshorts").
+//   1. Removes the Shorts tab (pivot id "FEshorts") and the Create "+" button
+//      (pivot id "FEuploads") from the bottom bar.
 //   2. Forces uYou/uYouEnhanced's own "hide Shorts" switches on, so Shorts shelves
 //      and cells are filtered out of Home, Subscriptions and search.
 //   3. Empties every Shorts data source, so the Shorts player has nothing to play,
@@ -48,7 +49,7 @@
 
 static BOOL NOSIsShortsPivotIdentifier(NSString *identifier) {
     if (![identifier isKindOfClass:[NSString class]]) return NO;
-    return [identifier isEqualToString:@"FEshorts"] || [identifier hasPrefix:@"FEshorts"];
+    return [identifier hasPrefix:@"FEshorts"] || [identifier isEqualToString:@"FEuploads"];
 }
 
 static BOOL NOSIsShortsPivotItem(YTIPivotBarSupportedRenderers *item) {
@@ -135,7 +136,7 @@ static NSSet<NSString *> *NOSForcedOnKeys(void) {
     static NSSet *set;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        set = [NSSet setWithArray:@[@"hideShortsTab", @"hideShortsCells", @"removeShortsCell"]];
+        set = [NSSet setWithArray:@[@"hideShortsTab", @"hideShortsCells", @"removeShortsCell", @"hideCreateTab"]];
     });
     return set;
 }
